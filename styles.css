@@ -472,3 +472,28 @@ footer {
 @media (max-width: 720px) {
   .work-card-solo { max-width: 100%; }
 }
+
+/* SERVICES — two small boxes */
+.services-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 260px));
+  gap: 16px;
+}
+.service-box {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.service-box:hover { border-color: rgba(168,85,247,0.45); transform: translateY(-3px); }
+.service-box p { color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .services-boxes { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .service-box { padding: 16px; }
+}
