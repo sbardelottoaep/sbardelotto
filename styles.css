@@ -497,3 +497,35 @@ footer {
   .services-boxes { grid-template-columns: 1fr 1fr; gap: 12px; }
   .service-box { padding: 16px; }
 }
+
+/* Service box logos — transform-only animation (GPU, 60fps) */
+.service-icon {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.service-logo {
+  height: 96px;
+  width: auto;
+  display: block;
+  animation: logoFloat 3.6s ease-in-out infinite;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.logo-minecraft { animation-delay: -1.8s; }
+.logo-roblox { animation-name: logoSway; }
+.service-box:hover .service-logo { scale: 1.12; }
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-9px) rotate(2deg); }
+}
+@keyframes logoSway {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-9px) rotate(6deg); }
+}
+@media (max-width: 560px) { .service-logo { height: 68px; } }
+@media (prefers-reduced-motion: reduce) { .service-logo { animation: none; } }
+
+.service-box p { min-height: 2.9em; }
